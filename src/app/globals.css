@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom properties ── */
+:root {
+  --sidebar-width: 256px;
+  --navbar-height: 64px;
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --color-brand: #7c3aed;
+  --color-safe: #059669;
+  --color-warn: #d97706;
+  --color-danger: #dc2626;
+}
+
+/* ── Base resets ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-surface-50 text-zinc-900 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-300;
+}
+
+.scroll-area::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  @apply bg-surface-300 rounded-full;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-300;
+}
+
+/* ── Focus ring ── */
+:focus-visible {
+  @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+}
+
+/* ── Utility classes ── */
+@layer components {
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl border border-surface-200 shadow-card p-6;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-card-md hover:-translate-y-0.5 hover:border-brand-200;
+  }
+  .card-brand {
+    @apply bg-gradient-card rounded-2xl border border-brand-200 shadow-card p-6;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none select-none active:scale-[0.97];
+  }
+  .btn-sm {
+    @apply btn text-sm px-3.5 py-2 rounded-lg;
+  }
+  .btn-md {
+    @apply btn text-sm px-5 py-2.5 rounded-[10px];
+  }
+  .btn-lg {
+    @apply btn text-base px-6 py-3 rounded-xl;
+  }
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white shadow-brand hover:shadow-lg;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-surface-50 active:bg-surface-100 text-zinc-700 border border-surface-200 hover:border-surface-300 shadow-card;
+  }
+  .btn-ghost {
+    @apply hover:bg-surface-100 active:bg-surface-200 text-zinc-600 hover:text-zinc-900;
+  }
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white;
+  }
+  .btn-brand-outline {
+    @apply bg-transparent hover:bg-brand-50 text-brand-600 border border-brand-300 hover:border-brand-400;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border;
+  }
+  .badge-success {
+    @apply badge bg-safe-light text-safe-dark border-safe/20;
+  }
+  .badge-warn {
+    @apply badge bg-warn-light text-warn-dark border-warn/20;
+  }
+  .badge-danger {
+    @apply badge bg-danger-light text-danger-dark border-danger/20;
+  }
+  .badge-info {
+    @apply badge bg-info-light text-info-dark border-info/20;
+  }
+  .badge-neutral {
+    @apply badge bg-surface-100 text-zinc-600 border-surface-200;
+  }
+  .badge-brand {
+    @apply badge bg-brand-50 text-brand-700 border-brand-200;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-white border border-surface-200 rounded-xl px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 transition-all duration-150 shadow-inner-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent hover:border-surface-300;
+  }
+  .textarea {
+    @apply input resize-none leading-relaxed;
+  }
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+  .label {
+    @apply block text-sm font-medium text-zinc-700 mb-1.5;
+  }
+  .input-group {
+    @apply space-y-1.5;
+  }
+
+  /* Legacy input-base used by some form elements */
+  .input-base {
+    @apply input;
+  }
+
+  /* Section headers */
+  .section-title {
+    @apply text-xl font-semibold text-zinc-900 tracking-tight;
+  }
+  .section-sub {
+    @apply text-sm text-zinc-500 mt-0.5;
+  }
+  .page-header {
+    @apply mb-8;
+  }
+
+  /* Dividers */
+  .divider {
+    @apply border-t border-surface-200 my-6;
+  }
+
+  /* Alert boxes */
+  .alert-warn {
+    @apply flex gap-3 bg-warn-light border border-warn/25 rounded-xl p-4 text-warn-dark text-sm;
+  }
+  .alert-danger {
+    @apply flex gap-3 bg-danger-light border border-danger/25 rounded-xl p-4 text-danger-dark text-sm;
+  }
+  .alert-info {
+    @apply flex gap-3 bg-info-light border border-info/25 rounded-xl p-4 text-info-dark text-sm;
+  }
+  .alert-success {
+    @apply flex gap-3 bg-safe-light border border-safe/25 rounded-xl p-4 text-safe-dark text-sm;
+  }
+
+  /* Stat cards */
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-zinc-900 tracking-tight;
+  }
+  .stat-label {
+    @apply text-xs font-medium text-zinc-500 uppercase tracking-wider;
+  }
+
+  /* Dark mode — shared app surfaces */
+  .dark .card {
+    @apply bg-zinc-900 border-zinc-800;
+  }
+  .dark .card-hover {
+    @apply bg-zinc-900 border-zinc-800 hover:border-brand-500;
+  }
+  .dark .card-brand {
+    @apply border-brand-800 bg-gradient-to-br from-brand-950/70 to-zinc-900;
+  }
+  .dark .stat-value {
+    @apply text-zinc-50;
+  }
+  .dark .stat-label {
+    @apply text-zinc-400;
+  }
+  .dark .section-title {
+    @apply text-zinc-50;
+  }
+  .dark .section-sub {
+    @apply text-zinc-400;
+  }
+  .dark .badge-brand {
+    @apply bg-brand-950/50 text-brand-300 border-brand-700;
+  }
+  .dark .badge-neutral {
+    @apply bg-zinc-800 text-zinc-300 border-zinc-700;
+  }
+  .dark .btn-secondary {
+    @apply bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border-zinc-600 hover:border-zinc-500;
+  }
+  .dark .btn-ghost {
+    @apply text-zinc-300 hover:bg-zinc-800 hover:text-white;
+  }
+  .dark .input {
+    @apply bg-zinc-900 border-zinc-700 text-zinc-100 placeholder:text-zinc-500 hover:border-zinc-600;
+  }
+  .dark .label {
+    @apply text-zinc-300;
+  }
+  .dark .divider {
+    @apply border-zinc-800;
+  }
+}
+
+.dark :focus-visible {
+  @apply ring-offset-zinc-950;
+}
